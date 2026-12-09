@@ -513,8 +513,9 @@ body.opened #music-toggle{visibility:visible}
     <figure class="para" data-p="view"><img src="images/garden-bride.webp" srcset="images/garden-bride.webp 1280w, images/garden-bride@2x.webp 3072w" sizes="100vw" alt="Cô dâu cầm bó hoa lan trắng" loading="lazy"></figure>
     <div class="venue rv" id="venue">
       <p class="kicker">Địa điểm</p>
-      <h3>Nhà văn hoá Thôn Lập Thành</h3>
-      <p>Nhà văn hoá Thôn Lập Thành, Mỹ Lâm, Tuyên Quang</p>
+      <h3>Anyla Grand Convention & Wedding</h3>
+      <p>Sảnh Marina - Tầng 2 Anyla Grand Convention & Wedding</p>
+      <p>Số 2A đường Hàng Sứ, phường Hạc Thành, tỉnh Thanh Hóa</p>
       <p class="note">Có chỗ đỗ xe ô tô và xe máy.</p>
       <iframe id="map" title="Bản đồ địa điểm" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
       <div class="qr"><div id="qr"></div><small>Quét mã để mở chỉ đường trên điện thoại</small></div>
@@ -569,7 +570,7 @@ body.opened #music-toggle{visibility:visible}
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script>
-const VENUE = "Nhà văn hoá Thôn Lập Thành, Mỹ Lâm, Tuyên Quang";
+const VENUE = "Anyla Grand Convention & Wedding, Sảnh Marina - Tầng 2";
 const EVENT = new Date("2027-01-03T10:00:00+07:00");
 const ALBUM_ROWS = [
   [
@@ -670,7 +671,7 @@ function countdown() {
 }
 countdown(); setInterval(countdown, 1000);
 
-const mapUrl = "https://maps.app.goo.gl/ouEiPUAfXkmWvWh39";
+const mapUrl = "https://maps.app.goo.gl/N4ZpJnzrE8d19pxKA";
 document.getElementById("maplink").href = mapUrl;
 document.getElementById("map").src = "https://www.google.com/maps?q=" + encodeURIComponent(VENUE) + "&output=embed";
 if (window.QRCode) new QRCode(document.getElementById("qr"), { text: mapUrl, width: 192, height: 192, colorDark: "#2b231d", colorLight: "#ffffff" });
