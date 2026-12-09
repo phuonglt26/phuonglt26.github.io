@@ -1,0 +1,32 @@
+name: Deploy to prod
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-prod
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: self-hosted
+
+    env:
+      COMPOSE_PROJECT_NAME: letrungdinhphuong
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Build and start
+        run: docker compose up -d --build --remove-orphans
+
+      - name: Health check
+        run: |
+          for i in $(seq 1 10); do
+            curl -fsS -o /dev/null http://127.0.0.1:3010/ && exit 0
+            sleep 2
+          done
+          exit 1
